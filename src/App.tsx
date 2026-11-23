@@ -63,6 +63,7 @@ import photoRelationComm from './assets/images/photo_relation_comm_1794305291524
 
 declare global {
   interface Window {
+    gtag?: (...args: unknown[]) => void;
     gtag_report_conversion?: (url?: string) => boolean;
   }
 }
@@ -456,6 +457,12 @@ export default function App() {
 
       if (typeof window.gtag_report_conversion === 'function') {
         window.gtag_report_conversion();
+      } else if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18581942928/6wODCLWz1bodEJDlx5xF',
+          value: 1.0,
+          currency: 'KRW',
+        });
       }
     } catch (error) {
       setSubmitError('신청 접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
@@ -659,7 +666,7 @@ export default function App() {
             <h1 className="text-2xl sm:text-[28px] lg:text-[32px] font-bold text-[#201812] leading-[1.38] tracking-tight">
               생각의 무게에 눌려 더 이상 앞으로 나아가지 못할 때,
               <br />
-              생각이 행동이 되도록 함께하는 Thinking Partner
+              따뜻한 마음과 온전한 경청으로 함께하는 Thinking Partner
             </h1>
           </div>
 
@@ -668,7 +675,7 @@ export default function App() {
             {/* Left Column: Generous, readable body typography */}
             <div className="lg:col-span-6 space-y-7">
               {/* Body Text: Increased presence & comfortable line height */}
-              <div className="space-y-4 text-base sm:text-[17.5px] lg:text-[18.5px] text-[#45372C] leading-[1.85] font-normal">
+              <div className="space-y-8 sm:space-y-9 text-base sm:text-[17.5px] lg:text-[18.5px] text-[#45372C] leading-[1.85] font-normal">
                 <p>
                   <span className="block">머릿속은 복잡한데 시작하지 못해 무기력해질 때,</span>
                   <span className="block sm:pl-5 sm:-indent-5">
@@ -676,12 +683,12 @@ export default function App() {
                     <br className="hidden sm:inline" />
                     잃어버리는 건 아닐지 불안해질 때,
                   </span>
-                  <span className="block">혼자 하는 고민이 더 이상 답을 주지 못할 때,</span>
+                  <span className="block">혼자 하는 고민도, 빠른 정답도 더 이상 마음을 움직이지 못할 때,</span>
                 </p>
                 <p>
-                  혼자서는 제자리걸음이던 고민을 넘어,
+                  Thinking Partner와의 온전한 공감과 대화를 통해
                   <br />
-                  세션이 끝난 뒤 당장 첫 번째 걸음을 내딛는 자신을 마주하게 됩니다.
+                  세션이 끝난 뒤 첫 번째 걸음을 내딛는 자신을 마주하게 됩니다.
                 </p>
               </div>
             </div>
