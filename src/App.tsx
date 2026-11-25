@@ -138,6 +138,7 @@ interface ProgramItem {
   subtitleEn: string;
   quote: string;
   description: string;
+  deliverable: string;
   image: string;
 }
 
@@ -149,6 +150,7 @@ const PROGRAMS: ProgramItem[] = [
     quote: '해야 할 일은 산더미인데, 막상 무엇부터 손대야 할지 머릿속이 엉킬 때',
     description:
       '쏟아지는 과제와 복잡한 생각 속에서 진짜 중요한 단 하나의 우선순위를 짚어냅니다. 흔들리지 않는 나만의 기준으로 가장 시급한 과제에 몰입하여, 더 이상 미루지 않는 명확한 실행력을 회복합니다.',
+    deliverable: '흔들리지 않고 움직일 수 있도록 우선순위와 핵심 과제, 실행 방향을 정리한 1페이지 요약본',
     image: photoChoicesFocus,
   },
   {
@@ -158,6 +160,7 @@ const PROGRAMS: ProgramItem[] = [
     quote: '지나친 생각과 과부하로 마음의 여유가 사라지고 번아웃이 찾아왔을 때',
     description:
       '과도한 고민과 누적된 피로로 사고가 멈출 때, 머릿속 안개를 걷어내고 내면의 질서를 회복합니다. 흩어진 마음을 정돈하여 흔들리지 않는 단단한 회복탄력성과 일상의 에너지를 되찾습니다.',
+    deliverable: '지친 마음을 정돈하고 일상에 무리 없이 이어갈 수 있는 나만의 회복 실천 가이드',
     image: photoInnerReset,
   },
   {
@@ -167,6 +170,7 @@ const PROGRAMS: ProgramItem[] = [
     quote: '앞으로 나아가야 할 방향이 흐릿해지고, 삶의 새로운 전환점을 고민하게 될 때',
     description:
       '익숙한 자리를 넘어, 온전한 \'나\'로서의 고유한 가치와 기준을 재정의합니다. 불확실한 미래에 대한 막막함을 지우고, 주도적이고 선명한 삶의 다음 궤적을 함께 설계합니다.',
+    deliverable: '막연함을 덜고 다음 단계로 나아갈 핵심 가치, 선택지 비교, 첫 실행 단계를 담은 1페이지 요약본',
     image: photoDirectionNext,
   },
   {
@@ -176,6 +180,7 @@ const PROGRAMS: ProgramItem[] = [
     quote: '특정 사람과의 관계나 풀리지 않는 대화 때문에 마음이 지치고 에너지가 소모될 때',
     description:
       '얽혀 있는 관계와 반복되는 소통의 벽을 객관화합니다. 감정적인 소모를 줄이고 명확한 대화 기준을 정립하여, 나와 타인 모두를 지키는 건강한 관계의 시너지를 만듭니다.',
+    deliverable: '감정 소모를 줄이고 차분히 뜻을 전할 수 있도록 역할·경계·소통 패턴을 정리한 대화 가이드',
     image: photoRelationComm,
   },
 ];
@@ -758,31 +763,34 @@ export default function App() {
                   />
                 </div>
 
-                {/* Content Area */}
-                <div className="flex-1 min-w-0 space-y-3">
-                  {/* Title & English Subtitle */}
-                  <div className="flex flex-wrap items-baseline gap-2.5">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#201812] tracking-tight">
-                      {prog.title}
-                    </h3>
-                    <span className="text-xs sm:text-sm font-medium text-[#7A6451]">
-                      {prog.subtitleEn}
-                    </span>
+                {/* Content Area: Balanced 2-Column Layout */}
+                <div className="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+                  {/* Left: Title, English Subtitle & Dilemma Quote */}
+                  <div className="lg:col-span-5 space-y-2.5">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#201812] tracking-tight">
+                        {prog.title}
+                      </h3>
+                      <span className="text-xs sm:text-sm font-medium text-[#7A6451]">
+                        {prog.subtitleEn}
+                      </span>
+                    </div>
+                    <p className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#342417] leading-relaxed">
+                      &ldquo;{prog.quote}&rdquo;
+                    </p>
                   </div>
 
-                  {/* 2-Column Dilemma Quote & Resolution */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 pt-1">
-                    {/* Left: Dilemma Quote */}
-                    <div className="lg:col-span-5">
-                      <p className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#342417] leading-relaxed">
-                        &ldquo;{prog.quote}&rdquo;
-                      </p>
-                    </div>
-
-                    {/* Right: Value / Transformation Description */}
-                    <div className="lg:col-span-7">
-                      <p className="text-[13.5px] sm:text-[14.5px] text-[#524133] leading-[1.85]">
-                        {prog.description}
+                  {/* Right: Value / Transformation Description & Expected Deliverable */}
+                  <div className="lg:col-span-7 space-y-3.5">
+                    <p className="text-[13.5px] sm:text-[14.5px] text-[#524133] leading-[1.82] lg:min-h-[80px]">
+                      {prog.description}
+                    </p>
+                    <div className="pt-0.5">
+                      <span className="block text-[13px] sm:text-[14px] font-bold text-[#201812] tracking-tight mb-1">
+                        기대되는 결과물
+                      </span>
+                      <p className="text-[13.5px] sm:text-[14.5px] font-medium text-[#342417] leading-[1.7]">
+                        {prog.deliverable}
                       </p>
                     </div>
                   </div>
@@ -791,8 +799,15 @@ export default function App() {
             ))}
           </div>
 
+          {/* Overall Program Deliverable Note (spaced apart from individual items) */}
+          <div className="mt-4 sm:mt-6 pt-6 border-t border-[#DFD2BD]">
+            <p className="text-[13px] sm:text-[14px] text-[#6E5948] font-medium leading-relaxed">
+              실제 결과물은 세션의 목적과 진행 횟수에 따라 달라질 수 있습니다.
+            </p>
+          </div>
+
           {/* Program Bottom CTA -> Opens 1:1 Booking Popup */}
-          <div className="mt-10 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-[#FAF6F0] border border-[#DFD2BD] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-8 sm:mt-10 p-6 sm:p-8 rounded-2xl bg-[#FAF6F0] border border-[#DFD2BD] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <p className="text-[15px] sm:text-[16.5px] text-[#342417] leading-[1.75] font-medium max-w-2xl">
               어디서부터 이야기해야 할지 막막하신가요? 본격적인 프로그램 시작에 앞서, 서로 생각의 결이 맞는지 확인하는 가벼운 사전 대화로 먼저 만나보실 수 있습니다.
               <br className="hidden sm:inline" /> 이후 내 상황에 맞는다고 느껴질 때 1회 세션(60분 / 8만 원, VAT 포함)이나 정규 프로그램을 시작해 보세요.
@@ -989,7 +1004,7 @@ export default function App() {
                       AFTER
                     </span>
                     <p className="text-[#2B1F0E] font-semibold leading-relaxed">
-                      &ldquo;세션 이후 무엇이 중요한지 우선순위가 명확해졌고, 하나씩 실천하며 막막했던 일들을 이미 주도적으로 해내고 있습니다.&rdquo;
+                      &ldquo;무엇이 중요한지 우선순위가 선명해졌고, 불필요한 일은 미뤄두고 핵심 과제부터 차근차근 처리해 나가고 있습니다.&rdquo;
                     </p>
                   </div>
                 </div>
@@ -1027,7 +1042,7 @@ export default function App() {
                       AFTER
                     </span>
                     <p className="text-[#192413] font-semibold leading-relaxed">
-                      &ldquo;깊은 공감과 통찰 있는 질문 덕분에 걱정의 실체를 깨닫고, 과거의 경험을 새로운 도전을 위한 발판으로 전환했습니다.&rdquo;
+                      &ldquo;깊은 공감과 통찰 있는 질문 덕분에 막연했던 걱정의 실체를 차분히 짚어보면서, 지나간 경험을 부담 대신 다음 도전을 위한 자산으로 바라보게 되었습니다.&rdquo;
                     </p>
                   </div>
                 </div>
@@ -1141,7 +1156,7 @@ export default function App() {
                       AFTER
                     </span>
                     <p className="text-[#26170A] font-semibold leading-relaxed">
-                      &ldquo;감정을 걷어내고 대화의 구조를 객관화하자, 솔직한 피드백과 함께 팀 전체의 신뢰가 다시 살아났습니다.&rdquo;
+                      &ldquo;감정적인 반응을 한발 물러서서 바라보게 되었고, 핵심을 차분히 전달하면서 팀과의 대화도 한결 수월해졌습니다.&rdquo;
                     </p>
                   </div>
                 </div>
