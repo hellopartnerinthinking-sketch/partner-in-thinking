@@ -615,7 +615,7 @@ export default function App() {
               onClick={() => handleOpenBooking()}
               className="px-2.5 sm:px-4 py-2 sm:py-2.5 text-[11.5px] sm:text-[13.5px] font-semibold text-[#FAF6F0] bg-[#33261C] hover:bg-[#201710] active:scale-[0.98] rounded transition-all shadow-xs whitespace-nowrap cursor-pointer"
             >
-              1:1 파트너십 시작하기
+              문의하기
             </button>
 
             <button
@@ -708,14 +708,15 @@ export default function App() {
 
           {/* Hero Bottom CTA -> Scrolls to Contact Section */}
           <div className="mt-12 md:mt-14 pt-8 border-t border-[#E6DCD0] flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <p className="text-[15.5px] sm:text-[17px] font-medium text-[#342417] leading-relaxed">
-              &ldquo;완벽하게 정리된 고민이 아니어도 괜찮습니다. 편안한 첫 대화부터 가볍게 시작해 보세요.&rdquo;
+            <p className="text-[15.5px] sm:text-[17px] font-medium text-[#342417] leading-relaxed max-w-2xl">
+              완벽하게 정리된 고민이 아니어도 괜찮습니다.
+              <br className="hidden sm:inline" /> 프로그램 시작 전, 파트너로서 결을 맞추는 가벼운 사전 대화부터 편하게 신청해 보세요.
             </p>
             <a
               href="#contact"
               className="px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-[#FAF6F0] bg-[#33261C] hover:bg-[#201710] active:scale-[0.98] rounded transition-all shadow-xs inline-flex items-center justify-center gap-2 group shrink-0"
             >
-              <span>첫 번째 생각 정리 대화 신청하기</span>
+              <span>사전 대화 신청하기</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
@@ -793,15 +794,15 @@ export default function App() {
           {/* Program Bottom CTA -> Opens 1:1 Booking Popup */}
           <div className="mt-10 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-[#FAF6F0] border border-[#DFD2BD] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <p className="text-[15px] sm:text-[16.5px] text-[#342417] leading-[1.75] font-medium max-w-2xl">
-              어디서부터 이야기해야 할지 막막하신가요? 정기적인 코칭이 아니더라도 괜찮습니다.
-              <br className="hidden sm:inline" /> 지금 당장 머릿속을 어지럽히는 한 가지 주제를 가지고 1회 생각 정리 세션(60분 / 8만 원, VAT 포함)으로 먼저 가볍게 만나보세요.
+              어디서부터 이야기해야 할지 막막하신가요? 본격적인 프로그램 시작에 앞서, 서로 생각의 결이 맞는지 확인하는 가벼운 사전 대화로 먼저 만나보실 수 있습니다.
+              <br className="hidden sm:inline" /> 이후 내 상황에 맞는다고 느껴질 때 1회 세션(60분 / 8만 원, VAT 포함)이나 정규 프로그램을 시작해 보세요.
             </p>
             <button
               type="button"
               onClick={() => handleOpenBooking()}
               className="px-6 py-3.5 text-sm sm:text-[15px] font-semibold text-[#FAF6F0] bg-[#33261C] hover:bg-[#201710] active:scale-[0.98] rounded transition-all shadow-xs inline-flex items-center justify-center gap-2 group shrink-0 cursor-pointer"
             >
-              <span>1회 생각 정리 세션 신청하기</span>
+              <span>사전 대화 신청하기</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
@@ -1159,14 +1160,18 @@ export default function App() {
               <h4 className="text-sm sm:text-[15px] font-bold text-[#45372C] mb-1.5">
                 당신의 변화가 기록될 차례입니다
               </h4>
-              <p className="text-xs text-[#7A6755] leading-relaxed max-w-[240px]">
-                복잡했던 머릿속 매듭을 풀고, 선명해진 첫 걸음을 함께 시작합니다.
+              <p className="text-xs text-[#7A6755] leading-relaxed max-w-[260px]">
+                지금의 고민을 먼저 편하게 들려주세요.
+                <br />
+                나에게 맞는 파트너인지 이야기를 나눠보고,
+                <br />
+                첫 걸음을 함께 시작해 보세요.
               </p>
               <button
                 onClick={() => handleOpenBooking()}
                 className="mt-4 px-5 py-2 text-xs font-semibold text-[#FAF6F0] bg-[#33261C] hover:bg-[#201710] rounded transition-all shadow-xs cursor-pointer inline-flex items-center gap-1.5 group"
               >
-                <span>1:1 파트너십 시작하기</span>
+                <span>사전 대화 신청하기</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </button>
             </div>
@@ -1349,15 +1354,15 @@ export default function App() {
                 <br />
                 명확한 답을 함께 찾아갑니다.
                 <br />
-                혼자 하던 고민을 실행으로 바꾸는 대화를
+                먼저 부담 없는 사전 대화로 파트너와 결을 맞춰보신 뒤,
                 <br />
-                지금 시작해 보세요.
+                지금 나의 상황과 맞는다면 프로그램을 시작해 보세요.
               </span>
               {/* PC / Tablet Line Breaks */}
               <span className="hidden sm:inline">
                 얽힌 생각을 구조화하고 당장 실천할 수 있는 명확한 답을 함께 찾아갑니다.
                 <br />
-                혼자 하던 고민을 실행으로 바꾸는 대화를 지금 시작해 보세요.
+                먼저 부담 없는 사전 대화로 파트너와 결을 맞춰보신 뒤, 지금 나의 상황과 맞는다면 프로그램을 시작해 보세요.
               </span>
             </p>
 
@@ -1365,7 +1370,7 @@ export default function App() {
               onClick={() => handleOpenBooking()}
               className="px-8 py-4 text-sm font-bold text-[#1F1813] bg-[#E8DCC9] hover:bg-white active:scale-[0.98] rounded transition-all shadow-md inline-flex items-center gap-2 group"
             >
-              <span>1:1 파트너십 시작하기</span>
+              <span>사전 대화 신청하기</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
 
@@ -1430,12 +1435,13 @@ export default function App() {
             <div className="px-6 sm:px-7 py-5 bg-[#F4ECE0] border-b border-[#E4D7C5] flex items-center justify-between shrink-0">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#201812] tracking-tight">
-                  1:1 파트너십 대화 신청
+                  사전 대화 신청하기
                 </h3>
-                <p className="text-[13.5px] sm:text-sm text-[#6E5948] mt-0.5 leading-relaxed">
-                  머릿속의 혼란을 정리하고 첫 매듭을 함께 찾습니다.
-                  <br />
-                  (1회 세션 60분 / 8만 원, VAT 포함)
+                <p className="text-[13.5px] sm:text-sm text-[#6E5948] mt-1 leading-relaxed">
+                  머릿속의 혼란을 정리하고 첫 매듭을 함께 찾습니다. 프로그램 시작 전, 파트너로서 결을 맞추는 가벼운 사전 대화를 먼저 신청해 보세요. 충분히 이야기를 나눈 뒤, 나의 상황과 맞는다고 느껴질 때 본 세션을 시작하셔도 좋습니다.
+                  <span className="block mt-1.5 text-[13px] italic text-[#7A6451]">
+                    (본 세션 안내: 1회 60분 / 8만 원, VAT 포함)
+                  </span>
                 </p>
               </div>
               <button
@@ -1632,7 +1638,7 @@ export default function App() {
                 </div>
 
                 <div className="p-3.5 bg-[#F4ECE0] rounded-xl border border-[#E4D7C5] text-[13px] text-[#5C4A3B] leading-relaxed">
-                  🔒 입력하신 모든 정보는 파트너 외에 누구에게도 공개되지 않습니다. 신청서를 남겨주시면 확인 후 세션 일정 조율 및 결제 안내(네이버페이 가능)를 보내드립니다.
+                  🔒 입력하신 모든 정보는 파트너 외에 누구에게도 공개되지 않습니다. 신청서를 남겨주시면 확인 후 사전 대화(또는 세션) 일정 조율을 위한 안내 메일을 먼저 보내드립니다.
                 </div>
 
                 {submitError && (
@@ -1647,7 +1653,7 @@ export default function App() {
                     disabled={isSubmittingBooking}
                     className="w-full py-3.5 text-[15px] sm:text-base font-bold text-white bg-[#33261C] hover:bg-[#201710] disabled:opacity-60 active:scale-[0.99] rounded-xl transition-all shadow-xs cursor-pointer"
                   >
-                    {isSubmittingBooking ? '신청 접수 중...' : '첫 대화 예약 신청하기'}
+                    {isSubmittingBooking ? '신청 접수 중...' : '사전 대화 신청하기'}
                   </button>
                 </div>
               </form>
