@@ -669,7 +669,7 @@ export default function App() {
 
             {/* Main Headline: Balanced scale to harmonize with body text */}
             <h1 className="text-2xl sm:text-[28px] lg:text-[32px] font-bold text-[#201812] leading-[1.38] tracking-tight">
-              생각의 무게에 눌려 더 이상 앞으로 나아가지 못할 때,
+              풀리지 않는 고민에 시간과 마음만 소모된다고 느껴질 때,
               <br />
               따뜻한 마음과 온전한 경청으로 함께하는 Thinking Partner
             </h1>
@@ -693,7 +693,7 @@ export default function App() {
                 <p>
                   Thinking Partner와의 온전한 공감과 대화를 통해
                   <br />
-                  세션이 끝난 뒤 첫 번째 걸음을 내딛는 자신을 마주하게 됩니다.
+                  소모되던 자신을 다독이고, 다시 나아갈 힘을 얻게 됩니다.
                 </p>
               </div>
             </div>
@@ -714,8 +714,8 @@ export default function App() {
           {/* Hero Bottom CTA -> Scrolls to Contact Section */}
           <div className="mt-12 md:mt-14 pt-8 border-t border-[#E6DCD0] flex flex-col md:flex-row md:items-center justify-between gap-5">
             <p className="text-[15.5px] sm:text-[17px] font-medium text-[#342417] leading-relaxed max-w-2xl">
-              완벽하게 정리된 고민이 아니어도 괜찮습니다.
-              <br className="hidden sm:inline" /> 프로그램 시작 전, 파트너로서 결을 맞추는 가벼운 사전 대화부터 편하게 신청해 보세요.
+              혼자 껴안고 버티는 동안, 시간과 에너지는 계속 빠져나갑니다.
+              <br className="hidden sm:inline" /> 더 길어지기 전에, 엉킨 생각의 실마리부터 꺼내 보세요. 부담 없이 현재 상황만 나누셔도 됩니다.
             </p>
             <a
               href="#contact"
