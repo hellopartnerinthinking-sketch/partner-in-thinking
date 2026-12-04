@@ -1,6 +1,6 @@
 {
-  "name": "Partner in Thinking | Complexity to Clarity",
-  "description": "머릿속이 복잡하고 우선순위가 엉켰을 때, 첫 실타래를 함께 풀어가는 씽킹 파트너(Partner in Thinking) 1:1 세션 및 랜딩 페이지",
+  "name": "PARTNER IN THINKING | 생각 파트너",
+  "description": "직장생활과 커리어의 중요한 기로에서 함께 판을 읽고 현실적인 전략과 실행 대안을 설계하는 1:1 전략적 사고 파트너",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

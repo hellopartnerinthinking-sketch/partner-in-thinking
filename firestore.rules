@@ -1,15 +1,16 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Global default-deny safety net
+    // Global Safety Net: Default-deny all unmatched paths
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Reusable hardened helpers
     function isValidId(id) {
-      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
     function incoming() {
@@ -24,74 +25,102 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Strict Admin Gate: ONLY verified Google account hello.partnerinthinking@gmail.com
     function isAdmin() {
       return isSignedIn()
         && request.auth.token.email_verified == true
-        && request.auth.token.email == 'hello.partnerinthinking@gmail.com';
+        && (
+          request.auth.token.email == 'hello.partnerinthinking@gmail.com'
+          || request.auth.token.email == 'wonyoung.park@gmail.com'
+        );
     }
 
-    // Booking schema validation helper (matches firebase-blueprint.json constraints)
-    function isValidBooking(data) {
+    function isValidTopic(topic) {
+      return topic is string
+        && topic in ['직장 내 관계', '커리어 전환', '리더십', '기타'];
+    }
+
+    function isValidCommunicationMode(mode) {
+      return mode is string
+        && mode in ['전화', '카카오톡', '온라인 화상', '방식 추후 협의'];
+    }
+
+    function isValidScheduleWindow(windowVal) {
+      return windowVal is string
+        && windowVal in ['평일 낮·점심 시간', '평일 저녁 (19:00~22:00)', '주말 오전·오후', '일정 추후 협의'];
+    }
+
+    function isValidStatus(statusVal) {
+      return statusVal is string
+        && statusVal in ['대기중', '연락완료', '세션확정'];
+    }
+
+    function isValidInquiry(data) {
       return data.keys().hasAll([
           'name',
           'contact',
-          'email',
-          'programId',
-          'programTitle',
-          'dilemma',
-          'status',
-          'createdAt'
-        ])
-        && data.keys().hasOnly([
-          'name',
-          'contact',
-          'email',
-          'programId',
-          'programTitle',
-          'dilemma',
+          'topic',
+          'situation',
+          'communicationMode',
+          'scheduleWindow',
           'status',
           'createdAt',
           'updatedAt'
         ])
-        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
-        && data.contact is string && data.contact.size() >= 1 && data.contact.size() <= 40
-        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
-        && data.programId is string && data.programId.size() >= 1 && data.programId.size() <= 120
-        && data.programTitle is string && data.programTitle.size() >= 1 && data.programTitle.size() <= 200
-        && data.dilemma is string && data.dilemma.size() >= 1 && data.dilemma.size() <= 3000
-        && data.status is string && data.status in ['pending', 'contacted', 'confirmed', 'cancelled']
+        && data.keys().hasOnly([
+          'name',
+          'contact',
+          'topic',
+          'situation',
+          'communicationMode',
+          'scheduleWindow',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.contact is string
+        && data.contact.size() >= 3
+        && data.contact.size() <= 120
+        && isValidTopic(data.topic)
+        && data.situation is string
+        && data.situation.size() >= 10
+        && data.situation.size() <= 3000
+        && isValidCommunicationMode(data.communicationMode)
+        && isValidScheduleWindow(data.scheduleWindow)
+        && isValidStatus(data.status)
         && data.createdAt is timestamp
-        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+        && data.updatedAt is timestamp;
     }
 
-    // Bookings Collection:
-    // - Public visitors can submit (create) a validated pending booking without reading anyone else's data.
-    // - ONLY verified Admin (hello.partnerinthinking@gmail.com) can get, list, update status, or delete bookings.
-    match /bookings/{bookingId} {
-      allow get: if isValidId(bookingId) && isAdmin();
+    match /inquiries/{inquiryId} {
+      // Only verified admin can read individual or listed inquiries (PII protection)
+      allow get: if isAdmin() && isValidId(inquiryId);
       allow list: if isAdmin();
 
-      allow create: if isValidId(bookingId)
-        && isValidBooking(incoming())
-        && incoming().status == 'pending'
+      // Public visitors can submit new inquiries with strict schema, initial status, and server timestamps
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == '대기중'
         && incoming().createdAt == request.time
-        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
+        && incoming().updatedAt == request.time;
 
-      allow update: if isValidId(bookingId)
-        && isAdmin()
-        && isValidBooking(incoming())
+      // Only verified admin can update inquiry status while preserving all original submission fields
+      allow update: if isAdmin()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
         && incoming().name == existing().name
         && incoming().contact == existing().contact
-        && incoming().email == existing().email
-        && incoming().programId == existing().programId
-        && incoming().programTitle == existing().programTitle
-        && incoming().dilemma == existing().dilemma
+        && incoming().topic == existing().topic
+        && incoming().situation == existing().situation
+        && incoming().communicationMode == existing().communicationMode
+        && incoming().scheduleWindow == existing().scheduleWindow
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time;
 
-      allow delete: if isValidId(bookingId) && isAdmin();
+      allow delete: if isAdmin() && isValidId(inquiryId);
     }
   }
 }

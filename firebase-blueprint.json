@@ -1,79 +1,78 @@
 {
   "entities": {
-    "Booking": {
-      "title": "Booking",
-      "description": "1:1 파트너십 대화 신청 내역",
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "1:1 전략 파트너십 사전 대화 신청 내역",
       "type": "object",
       "properties": {
         "name": {
           "type": "string",
+          "description": "신청자 성함 또는 닉네임",
           "minLength": 1,
-          "maxLength": 80,
-          "description": "신청자 성함"
+          "maxLength": 80
         },
         "contact": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 40,
-          "description": "신청자 연락처"
-        },
-        "email": {
-          "type": "string",
+          "description": "회신받을 연락처 또는 이메일",
           "minLength": 3,
-          "maxLength": 120,
-          "format": "email",
-          "description": "신청자 이메일 주소"
+          "maxLength": 120
         },
-        "programId": {
+        "topic": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 120,
-          "description": "선택한 관심 프로그램 ID 목록 (쉼표 구분 또는 none)"
+          "description": "관심 주제",
+          "enum": ["직장 내 관계", "커리어 전환", "리더십", "기타"]
         },
-        "programTitle": {
+        "situation": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 200,
-          "description": "선택한 관심 프로그램 명칭 요약"
+          "description": "현재 고민 또는 나누고 싶은 상황 메모",
+          "minLength": 10,
+          "maxLength": 3000
         },
-        "dilemma": {
+        "communicationMode": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 3000,
-          "description": "함께 이야기 나누고 싶은 주제 또는 고민"
+          "description": "희망 진행 방식",
+          "enum": ["전화", "카카오톡", "온라인 화상", "방식 추후 협의"]
+        },
+        "scheduleWindow": {
+          "type": "string",
+          "description": "희망 일정 및 시간대",
+          "enum": ["평일 낮·점심 시간", "평일 저녁 (19:00~22:00)", "주말 오전·오후", "일정 추후 협의"]
         },
         "status": {
           "type": "string",
-          "enum": ["pending", "contacted", "confirmed", "cancelled"],
-          "description": "상담 진행 상태"
+          "description": "신청 처리 상태",
+          "enum": ["대기중", "연락완료", "세션확정"]
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "신청 접수 일시 (서버 타임스탬프)"
+          "description": "접수 시각 (서버 타임스탬프)"
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "상태 최종 변경 일시 (서버 타임스탬프)"
+          "description": "최종 상태 변경 시각 (서버 타임스탬프)"
         }
       },
       "required": [
         "name",
         "contact",
-        "email",
-        "programId",
-        "programTitle",
-        "dilemma",
+        "topic",
+        "situation",
+        "communicationMode",
+        "scheduleWindow",
         "status",
-        "createdAt"
+        "createdAt",
+        "updatedAt"
       ]
     }
   },
   "firestore": {
-    "/bookings/{bookingId}": {
-      "schema": { "$ref": "#/entities/Booking" },
-      "description": "1:1 파트너십 대화 신청 문서 컬렉션 (일반 방문자는 생성만 가능, 조회/수정/삭제는 관리자 계정만 허용)"
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/Inquiry"
+      },
+      "description": "1:1 전략 파트너십 사전 대화 신청 내역 컬렉션 (공개 접수 생성 허용, 열람/수정/삭제는 검증된 관리자 전용)"
     }
   }
 }

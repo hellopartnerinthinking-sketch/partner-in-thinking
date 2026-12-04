@@ -1,44 +1,46 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 
-interface Props {
+interface ErrorBoundaryProps {
   children: ReactNode;
 }
 
-interface State {
+interface ErrorBoundaryState {
   hasError: boolean;
-  error: Error | null;
 }
 
-export default class ErrorBoundary extends Component<Props, State> {
-  public state: State = {
+export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  public state: ErrorBoundaryState = {
     hasError: false,
-    error: null
   };
 
-  public static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+  public static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('Uncaught error:', error, errorInfo);
+    console.error('Application ErrorBoundary caught an error:', error, errorInfo);
   }
 
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-brand-bg p-6 text-center">
-          <div className="max-w-md">
-            <h2 className="text-3xl font-serif mb-4">Something went wrong.</h2>
-            <p className="text-brand-ink/60 mb-6">
-              {this.state.error?.message.startsWith('{') 
-                ? "There was a database permission error. Please check the security rules."
-                : "An unexpected error occurred."}
+        <div className="min-h-screen bg-[#F7F5F0] text-[#231F20] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-[#FAF9F5] border border-[#231F20]/15 rounded-sm p-8 text-center space-y-4">
+            <p className="text-xs font-medium tracking-[0.14em] text-[#3A4F41]">
+              PARTNER IN THINKING
             </p>
-            <button 
+            <h1 className="font-editorial text-2xl font-semibold text-[#231F20]">
+              일시적인 오류가 발생했습니다.
+            </h1>
+            <p className="text-sm leading-[1.65] text-[#4A4442]">
+              페이지를 새로고침하거나 잠시 후 다시 시도해 주세요.
+            </p>
+            <button
+              type="button"
               onClick={() => window.location.reload()}
-              className="bg-brand-primary text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest"
+              className="mt-2 px-6 py-2.5 text-sm font-medium bg-[#231F20] text-[#F7F5F0] hover:bg-[#3A4F41] transition-colors rounded-sm cursor-pointer"
             >
-              Reload Page
+              페이지 새로고침
             </button>
           </div>
         </div>
