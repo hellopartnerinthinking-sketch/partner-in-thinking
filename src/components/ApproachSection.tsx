@@ -113,10 +113,10 @@ export function ApproachSection() {
         <div className="mt-10 md:mt-12">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-5">
             <p className="text-sm font-semibold tracking-wide text-[#3A4F41]">
-              추가 옵션 (필요 시 선택)
+              옵션 (필요 시 선택)
             </p>
             <p className="text-xs text-[#6E6763]">
-              1+3 전략 설계 과정 이후 지속적인 변화와 심화 탐색이 필요할 때 연계하실 수 있습니다.
+              1+3 전략 설계와는 별도로 독립 진행하거나, 과정 완료 후 연계하실 수 있습니다.
             </p>
           </div>
 
